@@ -1,4 +1,6 @@
 import random
+import time 
+
 number = random.randint(1,100)
 
 play_again = True
@@ -47,6 +49,8 @@ while play_again :
 
   print()
 
+  starting = time.time()
+
   while(attempts < limit) :
     guess = int (input ("Enter your guess : "))
     attempts += 1
@@ -65,6 +69,10 @@ while play_again :
   if(attempts == limit and guess!=number) :
       print(f"Game Over! The number was {number}.")
 
+  ending = time.time()
+  total_time = ending - starting
+  print(f"Total time taken : {total_time: .2f} seconds.")
+  print()
 
   temp = input("Do you want to play again? (y/n) : ")
 
